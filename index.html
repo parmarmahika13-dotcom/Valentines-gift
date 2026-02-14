@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>My Love Letter ❤️</title>
+
+<style>
+
+body{
+
+margin:0;
+padding:0;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background: linear-gradient(45deg,#ff4d6d,#ff8fa3);
+font-family:Arial;
+color:white;
+overflow:hidden;
+
+}
+
+/* envelope */
+
+.envelope{
+
+font-size:80px;
+cursor:pointer;
+animation: glow 1.5s infinite alternate;
+
+}
+
+@keyframes glow{
+
+from{transform:scale(1);}
+to{transform:scale(1.15);}
+
+}
+
+.tap{
+
+font-size:22px;
+margin-top:10px;
+
+}
+
+/* letter */
+
+.letter{
+
+display:none;
+text-align:center;
+padding:20px;
+animation: fade 2s;
+
+}
+
+@keyframes fade{
+
+from{opacity:0;}
+to{opacity:1;}
+
+}
+
+/* button */
+
+button{
+
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:30px;
+background:white;
+color:#ff4d6d;
+box-shadow:0 0 25px white;
+margin-top:20px;
+cursor:pointer;
+transition:0.3s;
+
+}
+
+button:hover{
+
+transform:scale(1.1);
+
+}
+
+/* final message */
+
+#finalMsg{
+
+display:none;
+margin-top:20px;
+font-size:26px;
+animation: fade 2s;
+
+}
+
+/* hearts */
+
+.heart{
+
+position:absolute;
+font-size:24px;
+animation: fall linear infinite;
+
+}
+
+@keyframes fall{
+
+0%{transform:translateY(-10vh);}
+100%{transform:translateY(110vh);}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- Envelope -->
+
+<div id="env">
+
+<div class="envelope" onclick="openLetter()">💌</div>
+
+<div class="tap">Tap to Open ❤️</div>
+
+</div>
+
+
+<!-- Letter -->
+
+<div class="letter" id="letter">
+
+<h1>My Love ❤️</h1>
+
+<p>
+
+
+
+Happy Valentine’s Day ❤️<br><br>
+
+I made this only for you…
+
+</p>
+
+<button onclick="love()">YES, I LOVE YOU ❤️</button>
+
+
+<h2 id="finalMsg">
+
+💖 Forever Yours, Mahi 💖 <br>
+
+Happy Valentine’s Day  ❤️
+
+</h2>
+
+</div>
+
+
+<script>
+
+
+function openLetter(){
+
+document.getElementById("env").style.display="none";
+
+document.getElementById("letter").style.display="block";
+
+startHearts();
+
+}
+
+
+function love(){
+
+document.getElementById("finalMsg").style.display="block";
+
+}
+
+
+/* random hearts */
+
+function startHearts(){
+
+setInterval(function(){
+
+let heart=document.createElement("div");
+
+heart.innerHTML="💖";
+
+heart.classList.add("heart");
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(Math.random()*3+2)+"s";
+
+document.body.appendChild(heart);
+
+setTimeout(()=>heart.remove(),5000);
+
+},300);
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
